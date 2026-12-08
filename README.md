@@ -8,6 +8,8 @@
 
 **EN:** A Go toolkit for FCFA amounts, telephone numbers, and invoice sequences in French-speaking Africa.
 
+![Animated go-fcfa terminal demo](docs/demo.gif)
+
 ## Installation
 
 ```sh
@@ -59,6 +61,27 @@ fmt.Println(s) // FAC-2026-00001
 | NE | +227 | 8 | Partial; verify prefixes |
 
 Numbering plans change. Operator allocations and migrations should always be checked against the current national regulator. Use `phone.RegisterCountry` to replace or extend a plan in your application.
+
+## Publish a version / Publier une version
+
+Pour publier sur pkg.go.dev, pousse un tag de version sémantique. Utilise l’adresse e-mail vérifiée associée à ton compte GitHub pour que tes commits soient attribués à Demetrius-ch.
+
+To publish on pkg.go.dev, push a semantic version tag. Use the verified email associated with your GitHub account so commits are attributed to Demetrius-ch.
+
+```sh
+git tag -a v0.1.0 -m "Release v0.1.0"
+git push origin v0.1.0
+```
+
+Ensuite, ouvre [`github.com/Demetrius-ch/go-fcfa@v0.1.0`](https://pkg.go.dev/github.com/Demetrius-ch/go-fcfa@v0.1.0) ou demande le module via le proxy Go.
+
+Then open the same pkg.go.dev page or request the module through the Go proxy:
+
+```sh
+GOPROXY=proxy.golang.org go list -m github.com/Demetrius-ch/go-fcfa@v0.1.0
+```
+
+For future releases, use a new tag (`v0.1.1`, `v0.2.0`, etc.); published tags should not be moved.
 
 ## Contributing / Contribution
 
