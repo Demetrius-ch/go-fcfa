@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.1
+
+- fix: Operator détecté depuis le préfixe ; National sans indicatif
+
 ## v0.1.0
 
 - Added CFA amount formatting, parsing, and French number words.

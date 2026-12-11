@@ -31,6 +31,7 @@ n, err := money.Parse("1 500 000 XAF")
 ```go
 n, err := phone.Parse("+236 75 12 34 56", "CF")
 fmt.Println(n.E164)
+fmt.Println(n.National)
 fmt.Println(n.Operator)
 ```
 
@@ -61,6 +62,19 @@ fmt.Println(s) // FAC-2026-00001
 | NE | +227 | 8 | Partial; verify prefixes |
 
 Numbering plans change. Operator allocations and migrations should always be checked against the current national regulator. Use `phone.RegisterCountry` to replace or extend a plan in your application.
+
+### Opérateurs et formats
+
+`National` is grouped according to the country plan and never contains the calling code. `CountryCode` contains digits without the `+`; E.164 and International formats include it. If a valid number has no matching registered prefix, `Valid` remains true and `Operator` is empty. Detected prefixes identify the original operator only; where number portability is available, the current operator may differ.
+
+| Country | Prefix | Original operator | Verification |
+|---|---:|---|---|
+| CF (+236) | 70 | Moov RCA | Confirmed 2026-12-11 |
+| CF (+236) | 72 | Orange | Confirmed 2026-12-11 |
+| CF (+236) | 75 | Telecel | Confirmed 2026-12-11 |
+| Other supported countries | — | No verified prefixes registered | TODO: verify with the national regulator |
+
+CF national format: `XX XX XX XX`. Prefix data for the other countries is intentionally left empty until verified. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a sourced operator prefix.
 
 ## Publish a version / Publier une version
 
