@@ -20,6 +20,12 @@ Requires Go 1.21 or newer. The module uses the standard library only.
 
 ## Money / Argent
 
+### Amount in words / Montant en lettres
+
+For `125,000 FCFA`, `money.ToWords(125000)` returns **cent vingt-cinq mille francs CFA**.
+
+![125,000 FCFA written out in French with money.ToWords](docs/amount-in-words.png)
+
 ```go
 fmt.Println(money.Format(1500000))
 fmt.Println(money.ToWords(1250))
@@ -43,38 +49,27 @@ s, err := g.Next(context.Background(), "sales")
 fmt.Println(s) // FAC-2026-00001
 ```
 
-## Supported countries / Pays supportés
+## Supported phone countries and operators / Pays et opérateurs mobiles
 
-| ISO | Calling code | National length | Notes |
+Phone parsing supports the country calling codes and national lengths below. Operator detection currently has verified prefixes only for the Central African Republic (CF); the other countries are parseable, but no operator prefix is registered yet.
+
+| ISO | Calling code | National length | Verified operator prefixes currently detected |
 |---|---:|---:|---|
-| CF | +236 | 8 | Partial; prefixes marked TODO: verify |
-| CM | +237 | 9 | Partial operator prefixes |
-| TD | +235 | 8 | Partial; verify prefixes |
-| CG | +242 | 9 | Partial; verify prefixes |
-| GA | +241 | 8 | Partial; verify prefixes |
-| GQ | +240 | 9 | National length; operator list pending |
-| CI | +225 | 10 | Partial operator prefixes |
-| SN | +221 | 9 | Partial operator prefixes |
-| ML | +223 | 8 | Partial; verify prefixes |
-| BF | +226 | 8 | Partial; verify prefixes |
-| BJ | +229 | 8 | Partial; verify prefixes |
-| TG | +228 | 8 | Partial; verify prefixes |
-| NE | +227 | 8 | Partial; verify prefixes |
+| CF | +236 | 8 | 70: Moov RCA; 72: Orange; 75: Telecel |
+| CM | +237 | 9 | Parsing supported; operator prefixes not registered |
+| TD | +235 | 8 | Parsing supported; operator prefixes not registered |
+| CG | +242 | 9 | Parsing supported; operator prefixes not registered |
+| GA | +241 | 8 | Parsing supported; operator prefixes not registered |
+| GQ | +240 | 9 | Parsing supported; operator prefixes not registered |
+| CI | +225 | 10 | Parsing supported; operator prefixes not registered |
+| SN | +221 | 9 | Parsing supported; operator prefixes not registered |
+| ML | +223 | 8 | Parsing supported; operator prefixes not registered |
+| BF | +226 | 8 | Parsing supported; operator prefixes not registered |
+| BJ | +229 | 8 | Parsing supported; operator prefixes not registered |
+| TG | +228 | 8 | Parsing supported; operator prefixes not registered |
+| NE | +227 | 8 | Parsing supported; operator prefixes not registered |
 
-Numbering plans change. Operator allocations and migrations should always be checked against the current national regulator. Use `phone.RegisterCountry` to replace or extend a plan in your application.
-
-### Opérateurs et formats
-
-`National` is grouped according to the country plan and never contains the calling code. `CountryCode` contains digits without the `+`; E.164 and International formats include it. If a valid number has no matching registered prefix, `Valid` remains true and `Operator` is empty. Detected prefixes identify the original operator only; where number portability is available, the current operator may differ.
-
-| Country | Prefix | Original operator | Verification |
-|---|---:|---|---|
-| CF (+236) | 70 | Moov RCA | Confirmed 2026-12-11 |
-| CF (+236) | 72 | Orange | Confirmed 2026-12-11 |
-| CF (+236) | 75 | Telecel | Confirmed 2026-12-11 |
-| Other supported countries | — | No verified prefixes registered | TODO: verify with the national regulator |
-
-CF national format: `XX XX XX XX`. Prefix data for the other countries is intentionally left empty until verified. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a sourced operator prefix.
+Operator prefixes indicate the original operator, which may differ from the current one if number portability applies. Numbering plans change. See [CONTRIBUTING.md](CONTRIBUTING.md) to submit sourced and verified operator prefixes; unknown prefixes do not make an otherwise valid number invalid.
 
 ## Publish a version / Publier une version
 
